@@ -7,8 +7,6 @@ const navLinks = [
   { label: 'À propos', href: '#a-propos' },
   { label: 'Compétences', href: '#competences' },
   { label: 'Projets', href: '#projets' },
-  { label: 'Parcours', href: '#parcours' },
-  { label: 'Contact', href: '#contact' },
 ];
 
 const Navbar = () => {
@@ -109,10 +107,10 @@ const Navbar = () => {
                 {/* Glitch bracket */}
                 <span className="text-cyan-400/50 text-lg">{'<'}</span>
                 <span className="text-white text-lg font-bold tracking-widest group-hover:glow-cyan transition-all duration-300">
-                  PORT
+                  DOMINIQUE
                 </span>
                 <span className="text-cyan-400 text-lg font-bold tracking-widest glow-cyan">
-                  FOLIO
+                  LELA
                 </span>
                 <span className="text-cyan-400/50 text-lg">{'/>'}</span>
               </motion.div>
@@ -147,22 +145,6 @@ const Navbar = () => {
                 </motion.a>
               ))}
 
-              {/* CTA Button */}
-              <motion.a
-                href="#contact"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.8 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.97 }}
-                className="nav-link relative px-5 py-1.5 text-sm text-cyan-400 border border-cyan-500/60 rounded uppercase tracking-widest overflow-hidden group"
-                style={{ boxShadow: '0 0 12px rgba(0,255,255,0.15)' }}
-              >
-                <span className="relative z-10 transition-colors duration-300 group-hover:text-black">
-                  Hire me
-                </span>
-                <span className="absolute inset-0 bg-cyan-400 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-              </motion.a>
             </div>
 
             {/* Mobile Menu Button */}
@@ -225,17 +207,6 @@ const Navbar = () => {
 
                 {/* Divider */}
                 <div className="h-px my-2 bg-gradient-to-r from-cyan-500/20 to-transparent" />
-
-                <motion.a
-                  href="#contact"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: navLinks.length * 0.06 }}
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-2 mx-4 mt-2 py-2.5 text-sm text-cyan-400 border border-cyan-500/40 rounded tracking-widest uppercase hover:bg-cyan-400/10 transition-colors"
-                >
-                  Hire me
-                </motion.a>
               </div>
 
               {/* Bottom line decoration */}

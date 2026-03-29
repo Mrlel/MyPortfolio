@@ -1,6 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, useInView, animate } from 'framer-motion';
-import { competenceService } from '../services/competenceService';
 
 /* ── Animated counter ── */
 const Counter = ({ value, inView }) => {
@@ -21,7 +20,6 @@ const Counter = ({ value, inView }) => {
 const SkillBar = ({ skill, index, inView }) => {
   const level = skill.niveau ?? 0;
 
-  // Color based on level
   const color =
     level >= 80 ? { bar: '#00ffff', glow: 'rgba(0,255,255,0.6)', dim: 'rgba(0,255,255,0.15)' }
     : level >= 60 ? { bar: '#a855f7', glow: 'rgba(168,85,247,0.6)', dim: 'rgba(168,85,247,0.15)' }
@@ -36,15 +34,12 @@ const SkillBar = ({ skill, index, inView }) => {
       style={{
         background: 'rgba(255,255,255,0.02)',
         border: '1px solid rgba(255,255,255,0.06)',
-        transition: 'border-color 0.3s, background 0.3s',
       }}
       whileHover={{
         borderColor: color.dim,
         backgroundColor: color.dim,
-        transition: { duration: 0.2 },
       }}
     >
-      {/* Corner accent */}
       <div className="absolute top-0 left-0 w-4 h-4 border-t border-l opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{ borderColor: color.bar }} />
       <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -52,7 +47,6 @@ const SkillBar = ({ skill, index, inView }) => {
 
       <div className="flex justify-between items-center mb-3">
         <div className="flex items-center gap-2">
-          {/* Dot indicator */}
           <motion.div
             animate={inView ? { scale: [0, 1.3, 1] } : {}}
             transition={{ delay: index * 0.08 + 0.3 }}
@@ -64,17 +58,14 @@ const SkillBar = ({ skill, index, inView }) => {
             {skill.nom}
           </span>
         </div>
-        <span style={{ fontFamily: "'Share Tech Mono', monospace" }}
-          className="text-xs font-bold"
-          style2={{ color: color.bar, textShadow: `0 0 8px ${color.glow}` }}>
+        <span style={{ fontFamily: "'Share Tech Mono', monospace", color: color.bar, textShadow: `0 0 8px ${color.glow}` }}
+          className="text-xs font-bold">
           <Counter value={level} inView={inView} />%
         </span>
       </div>
 
-      {/* Track */}
       <div className="relative h-1.5 rounded-full overflow-hidden"
         style={{ background: 'rgba(255,255,255,0.06)' }}>
-        {/* Animated fill */}
         <motion.div
           className="absolute inset-y-0 left-0 rounded-full"
           initial={{ width: 0 }}
@@ -85,21 +76,11 @@ const SkillBar = ({ skill, index, inView }) => {
             boxShadow: `0 0 10px ${color.glow}`,
           }}
         />
-        {/* Shimmer */}
-        <motion.div
-          className="absolute inset-y-0 w-8 rounded-full"
-          initial={{ left: '-10%', opacity: 0 }}
-          animate={inView ? { left: ['0%', '110%'], opacity: [0, 0.6, 0] } : {}}
-          transition={{ delay: index * 0.08 + 1.2, duration: 0.8 }}
-          style={{ background: `linear-gradient(90deg, transparent, white, transparent)` }}
-        />
       </div>
 
-      {/* Level label */}
       <div className="mt-2 flex justify-end">
-        <span style={{ fontFamily: "'Share Tech Mono', monospace" }}
-          className="text-xs tracking-widest"
-          style2={{ color: color.bar + '99' }}>
+        <span style={{ fontFamily: "'Share Tech Mono', monospace", color: `${color.bar}99` }}
+          className="text-xs tracking-widest">
           {level >= 80 ? 'EXPERT' : level >= 60 ? 'AVANCÉ' : level >= 40 ? 'INTERMÉDIAIRE' : 'DÉBUTANT'}
         </span>
       </div>
@@ -118,7 +99,6 @@ const CategoryBlock = ({ categorie, skills, catIndex }) => {
     'Base de données': '◉',
     'DevOps': '⟳',
     'Outils': '⚙',
-    'Mobile': '◻',
   };
   const icon = icons[categorie] || '◆';
 
@@ -130,7 +110,6 @@ const CategoryBlock = ({ categorie, skills, catIndex }) => {
       transition={{ delay: catIndex * 0.15, duration: 0.6 }}
       className="relative"
     >
-      {/* Category header */}
       <div className="flex items-center gap-4 mb-6">
         <div className="flex items-center gap-3">
           <motion.div
@@ -142,28 +121,23 @@ const CategoryBlock = ({ categorie, skills, catIndex }) => {
             {icon}
           </motion.div>
           <h3 style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.1em' }}
-            className="text-2xl text-white tracking-widest">
+            className="text-2xl text-white tracking-widest uppercase">
             {categorie}
           </h3>
         </div>
         <div className="flex-1 h-px bg-gradient-to-r from-cyan-500/30 to-transparent" />
-        <span style={{ fontFamily: "'Share Tech Mono', monospace" }}
-          className="text-xs text-gray-600 tracking-widest">
-          {String(skills.length).padStart(2, '0')} skills
-        </span>
       </div>
 
-      {/* Skills grid */}
       <div className="grid md:grid-cols-2 gap-3">
         {skills.map((skill, i) => (
-          <SkillBar key={skill.id} skill={skill} index={i} inView={inView} />
+          <SkillBar key={i} skill={skill} index={i} inView={inView} />
         ))}
       </div>
     </motion.div>
   );
 };
 
-/* ── Section title (shared pattern) ── */
+/* ── Section title ── */
 const SectionTitle = () => (
   <div className="text-center mb-16">
     <motion.div
@@ -208,26 +182,28 @@ const SectionTitle = () => (
 
 /* ══════════════════════════════════ SKILLS ══════════════════════════════════ */
 const Skills = () => {
-  const [competences, setCompetences] = useState({});
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    (async () => {
-      try {
-        const response = await competenceService.getCompetencesByCategory();
-        setCompetences(response.data);
-      } catch (e) {
-        console.error(e);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
+  // DONNÉES EN DUR (Hardcoded)
+  const [competences] = useState({
+    'Frontend': [
+      { nom: 'React.js', niveau: 45 },
+      { nom: 'Tailwind CSS', niveau: 80 },
+      { nom: 'Bootstrap', niveau: 90 },
+      { nom: 'Next.js', niveau: 80 }
+    ],
+    'Backend': [
+      { nom: 'DJANGO', niveau: 75 },
+      { nom: 'PHP / Laravel', niveau: 85 }
+    ],
+    'Base de données': [
+      { nom: 'MySQL', niveau: 82 },
+    ],
+    'Outils': [
+      { nom: 'Git / GitHub', niveau: 72 },
+    ]
+  });
 
   const totalSkills = Object.values(competences).flat().length;
-  const avgLevel = totalSkills > 0
-    ? Math.round(Object.values(competences).flat().reduce((s, sk) => s + (sk.niveau ?? 0), 0) / totalSkills)
-    : 0;
+  const avgLevel = Math.round(Object.values(competences).flat().reduce((s, sk) => s + (sk.niveau ?? 0), 0) / totalSkills);
 
   return (
     <>
@@ -236,98 +212,52 @@ const Skills = () => {
       `}</style>
 
       <section id="competences" className="relative py-28 bg-black text-white overflow-hidden">
-
-        {/* Background grid */}
+        {/* Background effects */}
         <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
           style={{
             backgroundImage: 'linear-gradient(rgba(0,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,0.8) 1px, transparent 1px)',
             backgroundSize: '60px 60px',
           }}
         />
-        {/* Glow blobs */}
         <div className="absolute top-1/4 -left-32 w-64 h-64 rounded-full pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(0,255,255,0.06) 0%, transparent 70%)' }} />
-        <div className="absolute bottom-1/4 -right-32 w-64 h-64 rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.06) 0%, transparent 70%)' }} />
-
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/40 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8">
           <SectionTitle />
 
           {/* Stats bar */}
-          {!loading && totalSkills > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="flex flex-wrap justify-center gap-8 mb-16"
-            >
-              {[
-                { label: 'Catégories', value: Object.keys(competences).length },
-                { label: 'Technologies', value: totalSkills },
-                { label: 'Niveau moyen', value: `${avgLevel}%` },
-              ].map((stat, i) => (
-                <div key={i} className="text-center relative px-8">
-                  {i > 0 && (
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 h-8 w-px bg-cyan-500/20" />
-                  )}
-                  <div style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.05em',
-                    textShadow: '0 0 20px rgba(0,255,255,0.4)' }}
-                    className="text-3xl text-cyan-400">
-                    {stat.value}
-                  </div>
-                  <div style={{ fontFamily: "'Share Tech Mono', monospace" }}
-                    className="text-xs text-gray-500 tracking-widest uppercase mt-1">
-                    {stat.label}
-                  </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="flex flex-wrap justify-center gap-8 mb-16"
+          >
+            {[
+              { label: 'Catégories', value: Object.keys(competences).length },
+              { label: 'Technologies', value: totalSkills },
+              { label: 'Niveau moyen', value: `${avgLevel}%` },
+            ].map((stat, i) => (
+              <div key={i} className="text-center relative px-8">
+                {i > 0 && <div className="absolute left-0 top-1/2 -translate-y-1/2 h-8 w-px bg-cyan-500/20" />}
+                <div style={{ fontFamily: "'Bebas Neue', sans-serif", textShadow: '0 0 20px rgba(0,255,255,0.4)' }}
+                  className="text-3xl text-cyan-400">
+                  {stat.value}
                 </div>
-              ))}
-            </motion.div>
-          )}
-
-          {/* Loading skeleton */}
-          {loading && (
-            <div className="space-y-12">
-              {[3, 4].map((count, ci) => (
-                <div key={ci}>
-                  <motion.div animate={{ opacity: [0.3, 0.6, 0.3] }} transition={{ repeat: Infinity, duration: 1.5 }}
-                    className="h-7 w-40 bg-gray-800 rounded mb-6" />
-                  <div className="grid md:grid-cols-2 gap-3">
-                    {Array.from({ length: count }).map((_, i) => (
-                      <motion.div key={i} animate={{ opacity: [0.2, 0.5, 0.2] }}
-                        transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.1 }}
-                        className="h-20 bg-gray-900 rounded border border-gray-800" />
-                    ))}
-                  </div>
+                <div style={{ fontFamily: "'Share Tech Mono', monospace" }}
+                  className="text-xs text-gray-500 tracking-widest uppercase mt-1">
+                  {stat.label}
                 </div>
-              ))}
-            </div>
-          )}
+              </div>
+            ))}
+          </motion.div>
 
-          {/* Empty state */}
-          {!loading && totalSkills === 0 && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="text-center py-16">
-              <div style={{ fontFamily: "'Share Tech Mono', monospace" }}
-                className="text-cyan-500/40 text-4xl mb-4">{'{ }'}</div>
-              <p style={{ fontFamily: "'Rajdhani', sans-serif" }}
-                className="text-gray-500 tracking-wide">
-                Aucune compétence à afficher pour le moment.
-              </p>
-            </motion.div>
-          )}
-
-          {/* Categories */}
-          {!loading && totalSkills > 0 && (
-            <div className="space-y-16">
-              {Object.entries(competences).map(([categorie, skills], i) => (
-                <CategoryBlock key={categorie} categorie={categorie} skills={skills} catIndex={i} />
-              ))}
-            </div>
-          )}
+          {/* Categories Grid */}
+          <div className="space-y-16">
+            {Object.entries(competences).map(([categorie, skills], i) => (
+              <CategoryBlock key={categorie} categorie={categorie} skills={skills} catIndex={i} />
+            ))}
+          </div>
         </div>
       </section>
     </>

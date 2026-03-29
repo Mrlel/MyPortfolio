@@ -1,6 +1,5 @@
-import { useEffect, useState, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { profilService } from '../services/profilService';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 
 /* ── Animated section title ── */
 const SectionTitle = ({ label, title }) => (
@@ -46,10 +45,10 @@ const SectionTitle = ({ label, title }) => (
   </div>
 );
 
-/* ── Avatar with rotating ring ── */
-const Avatar = ({ initials }) => (
+/* ── Avatar with Image ── */
+const Avatar = ({ src, alt }) => (
   <div className="relative flex items-center justify-center w-64 h-64 mx-auto">
-    {/* Outer rotating ring */}
+    {/* Anneaux rotatifs */}
     <motion.div
       animate={{ rotate: 360 }}
       transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
@@ -59,7 +58,6 @@ const Avatar = ({ initials }) => (
         padding: '2px',
       }}
     />
-    {/* Inner rotating ring (opposite) */}
     <motion.div
       animate={{ rotate: -360 }}
       transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
@@ -69,58 +67,33 @@ const Avatar = ({ initials }) => (
         padding: '2px',
       }}
     />
-    {/* Corner dashes */}
-    {[0, 90, 180, 270].map((deg) => (
-      <motion.div
-        key={deg}
-        animate={{ rotate: 360 }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-        className="absolute inset-0 rounded-full"
-      >
-        <div
-          className="absolute w-3 h-0.5 bg-cyan-400"
-          style={{
-            top: '50%',
-            left: '50%',
-            transformOrigin: '-130px 0',
-            transform: `rotate(${deg}deg)`,
-            boxShadow: '0 0 6px rgba(0,255,255,0.8)',
-          }}
-        />
-      </motion.div>
-    ))}
-    {/* Avatar circle */}
+    
+    {/* Conteneur de l'image */}
     <div
-      className="relative z-10 w-52 h-52 rounded-full flex items-center justify-center"
+      className="relative z-10 w-52 h-52 rounded-full flex items-center justify-center overflow-hidden"
       style={{
-        background: 'linear-gradient(135deg, #0a1628 0%, #0d2137 50%, #0a1628 100%)',
+        background: '#0a1628',
         border: '1px solid rgba(0,255,255,0.3)',
-        boxShadow: '0 0 40px rgba(0,255,255,0.15), inset 0 0 40px rgba(0,255,255,0.05)',
+        boxShadow: '0 0 40px rgba(0,255,255,0.15)',
       }}
     >
-      {/* Scanline overlay */}
+      {/* L'image Mrlel.png */}
+      <img 
+        src={src} 
+        alt={alt}
+        className="w-full h-full object-cover"
+      />
+
+      {/* Overlay Scanlines (pour le style Cyber) */}
       <div
-        className="absolute inset-0 rounded-full opacity-20"
+        className="absolute inset-0 pointer-events-none opacity-20"
         style={{
-          backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,255,255,0.03) 3px, rgba(0,255,255,0.03) 4px)',
+          backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,255,255,0.1) 3px, rgba(0,255,255,0.1) 4px)',
         }}
       />
-      <span
-        style={{
-          fontFamily: "'Bebas Neue', sans-serif",
-          fontSize: '4rem',
-          letterSpacing: '0.1em',
-          background: 'linear-gradient(135deg, #00ffff, #a855f7)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          textShadow: 'none',
-          filter: 'drop-shadow(0 0 12px rgba(0,255,255,0.5))',
-        }}
-      >
-        {initials}
-      </span>
     </div>
-    {/* Glow pulse */}
+
+    {/* Pulsation lumineuse */}
     <motion.div
       animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.1, 0.3] }}
       transition={{ duration: 3, repeat: Infinity }}
@@ -170,25 +143,21 @@ const InfoRow = ({ icon, label, value, href, delay }) => (
 
 /* ══════════════════════════════════ ABOUT ══════════════════════════════════ */
 const About = () => {
-  const [profil, setProfil] = useState(null);
+  const [profil] = useState({
+    prenom: "Dominique",
+    nom: "Lela",
+    email: "dominiklela456@gmail.com",
+    telephone: "+225 01 02 32 33 26 / +225 05 85 98 61 00",
+    localisation: "Abidjan, Koumassi aklomiabla ",
+    titre_professionnel: "Développeur Fullstack & Creative Designer",
+    biographie: "Spécialisé dans le développement d'applications web modernes et performantes. Mon approche combine une rigueur technique avec un sens aigu du design pour créer des interfaces utilisateur mémorables et intuitives."
+  });
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const response = await profilService.getProfil();
-        setProfil(response.data);
-      } catch (e) {
-        console.error(e);
-      }
-    })();
-  }, []);
-
-  const infoItems = profil ? [
-    profil.email    && { icon: '✉', label: 'Email',     value: profil.email,    href: `mailto:${profil.email}` },
+  const infoItems = [
+    profil.email && { icon: '✉', label: 'Email', value: profil.email, href: `mailto:${profil.email}` },
     profil.telephone && { icon: '☎', label: 'Téléphone', value: profil.telephone },
-    profil.site_web  && { icon: '🌐', label: 'Site web',  value: profil.site_web, href: profil.site_web },
     profil.localisation && { icon: '◎', label: 'Localisation', value: profil.localisation },
-  ].filter(Boolean) : [];
+  ].filter(Boolean);
 
   return (
     <>
@@ -202,137 +171,68 @@ const About = () => {
       `}</style>
 
       <section id="a-propos" className="relative py-28 bg-black text-white overflow-hidden">
-
-        {/* Background grid (subtle) */}
         <div className="absolute inset-0 opacity-5 pointer-events-none"
           style={{
             backgroundImage: 'linear-gradient(rgba(0,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,0.5) 1px, transparent 1px)',
             backgroundSize: '80px 80px',
           }}
         />
-        {/* Top border glow */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
-        {/* Bottom border glow */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/40 to-transparent" />
-
+        
         <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8">
-
           <SectionTitle label="Qui suis-je ?" title="À propos de moi" />
 
-          {!profil ? (
-            /* ── Skeleton ── */
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div className="space-y-4">
-                {[100, 90, 80, 70].map((w, i) => (
-                  <motion.div key={i}
-                    animate={{ opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.15 }}
-                    className="h-4 rounded bg-gray-800"
-                    style={{ width: `${w}%` }}
-                  />
-                ))}
-              </div>
-              <div className="flex justify-center">
-                <motion.div
-                  animate={{ opacity: [0.3, 0.6, 0.3] }}
-                  transition={{ repeat: Infinity, duration: 1.5 }}
-                  className="w-64 h-64 rounded-full bg-gray-800"
-                />
-              </div>
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-
-              {/* ── Left: text + info ── */}
-              <div>
-                {/* Bio card */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                  className="relative p-6 rounded mb-8"
-                  style={{
-                    background: 'linear-gradient(135deg, rgba(0,255,255,0.03) 0%, rgba(168,85,247,0.03) 100%)',
-                    border: '1px solid rgba(0,255,255,0.15)',
-                    boxShadow: '0 0 30px rgba(0,255,255,0.05)',
-                  }}
-                >
-                  {/* Corner accent */}
-                  <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-cyan-400/60 rounded-tl" />
-                  <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-purple-500/60 rounded-br" />
-
-                  <div style={{ fontFamily: "'Share Tech Mono', monospace" }}
-                    className="text-xs text-cyan-500/50 tracking-widest mb-3 uppercase">
-                    // biographie
-                  </div>
-                  <p style={{ fontFamily: "'Rajdhani', sans-serif" }}
-                    className="text-gray-300 text-lg leading-relaxed font-light">
-                    {profil.biographie}
-                  </p>
-                </motion.div>
-
-                {/* Info rows */}
-                <div className="space-y-1">
-                  {infoItems.map((item, i) => (
-                    <InfoRow key={i} {...item} delay={0.2 + i * 0.1} />
-                  ))}
-                </div>
-
-                {/* Tags */}
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.6 }}
-                  className="flex flex-wrap gap-2 mt-6"
-                >
-                  {['Passionné', 'Créatif', 'Full-Stack', 'Open Source'].map((tag) => (
-                    <span
-                      key={tag}
-                      style={{ fontFamily: "'Share Tech Mono', monospace" }}
-                      className="px-3 py-1 text-xs text-cyan-400 tracking-widest uppercase rounded"
-                      style2={{
-                        border: '1px solid rgba(0,255,255,0.3)',
-                        background: 'rgba(0,255,255,0.05)',
-                      }}
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </motion.div>
-              </div>
-
-              {/* ── Right: Avatar ── */}
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            {/* ── Gauche: Bio + Info ── */}
+            <div>
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.6 }}
+                className="relative p-6 rounded mb-8"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(0,255,255,0.03) 0%, rgba(168,85,247,0.03) 100%)',
+                  border: '1px solid rgba(0,255,255,0.15)',
+                }}
               >
-                <Avatar initials={`${profil.prenom[0]}${profil.nom[0]}`} />
+                <div className="absolute top-0 left-0 w-6 h-6 border-t border-l border-cyan-400/60 rounded-tl" />
+                <div className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-purple-500/60 rounded-br" />
 
-                {/* Name below avatar */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.4 }}
-                  className="text-center mt-6"
-                >
-                  <div style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.1em' }}
-                    className="text-2xl text-white">
-                    {profil.prenom} <span className="text-gradient-about">{profil.nom}</span>
-                  </div>
-                  <div style={{ fontFamily: "'Share Tech Mono', monospace" }}
-                    className="text-xs text-gray-500 tracking-widest mt-1 uppercase">
-                    {profil.titre_professionnel}
-                  </div>
-                </motion.div>
+                <p style={{ fontFamily: "'Rajdhani', sans-serif" }}
+                  className="text-gray-300 text-lg leading-relaxed font-light">
+                  {profil.biographie}
+                </p>
               </motion.div>
 
+              <div className="space-y-1">
+                {infoItems.map((item, i) => (
+                  <InfoRow key={i} {...item} delay={0.2 + i * 0.1} />
+                ))}
+              </div>
             </div>
-          )}
+
+            {/* ── Droite: Avatar Photo ── */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              {/* Utilisation de l'image Mrlel.png */}
+              <Avatar src="/Mrlel.png" alt={`${profil.prenom} ${profil.nom}`} />
+
+              <motion.div className="text-center mt-6">
+                <div style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.1em' }}
+                  className="text-2xl text-white">
+                  {profil.prenom} <span className="text-gradient-about">{profil.nom}</span>
+                </div>
+                <div style={{ fontFamily: "'Share Tech Mono', monospace" }}
+                  className="text-xs text-gray-500 tracking-widest mt-1 uppercase">
+                  {profil.titre_professionnel}
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
     </>
