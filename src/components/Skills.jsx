@@ -182,23 +182,46 @@ const SectionTitle = () => (
 
 /* ══════════════════════════════════ SKILLS ══════════════════════════════════ */
 const Skills = () => {
-  // DONNÉES EN DUR (Hardcoded)
   const [competences] = useState({
     'Frontend': [
-      { nom: 'React.js', niveau: 45 },
-      { nom: 'Tailwind CSS', niveau: 80 },
+      { nom: 'HTML5 / CSS3', niveau: 90 },
+      { nom: 'JavaScript (ES6+)', niveau: 80 },
+      { nom: 'React.js', niveau: 70 },
+      { nom: 'Tailwind CSS', niveau: 85 },
       { nom: 'Bootstrap', niveau: 90 },
-      { nom: 'Next.js', niveau: 80 }
+      { nom: 'Vite', niveau: 75 }
     ],
+
     'Backend': [
-      { nom: 'DJANGO', niveau: 75 },
-      { nom: 'PHP / Laravel', niveau: 85 }
+      { nom: 'PHP', niveau: 85 },
+      { nom: 'Laravel', niveau: 88 },
+      { nom: 'Django', niveau: 75 },
+      { nom: 'REST API', niveau: 80 }
     ],
+
     'Base de données': [
-      { nom: 'MySQL', niveau: 82 },
+      { nom: 'MySQL', niveau: 85 },
+      { nom: 'SQLite', niveau: 70 }
     ],
-    'Outils': [
-      { nom: 'Git / GitHub', niveau: 72 },
+
+    'Outils & Environnement': [
+      { nom: 'Git / GitHub', niveau: 80 },
+      { nom: 'VS Code', niveau: 90 },
+      { nom: 'Postman', niveau: 78 },
+      { nom: 'Ngrok', niveau: 70 }
+    ],
+
+    'Déploiement': [
+      { nom: 'Hébergement web (cPanel)', niveau: 75 },
+      { nom: 'Netlify / Vercel', niveau: 70 },
+      { nom: 'GitHub Actions (CI/CD)', niveau: 60 }
+    ],
+
+    'Soft Skills': [
+      { nom: 'Autonomie', niveau: 90 },
+      { nom: 'Résolution de problèmes', niveau: 85 },
+      { nom: 'Adaptabilité', niveau: 88 },
+      { nom: 'Communication', niveau: 75 }
     ]
   });
 

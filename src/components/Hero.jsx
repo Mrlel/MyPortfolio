@@ -126,10 +126,10 @@ const SocialBtn = ({ href, label, icon, variant = 'outline', delay = 0 }) => {
 const Hero = () => {
   // DONNÉES EN DUR (Hardcoded)
   const [profil] = useState({
-    titre_professionnel: "Développeur Fullstack & Creative Designer",
+    titre_professionnel: "Développeur Web Fullstack",
     biographie: "Passionné par la création d'expériences numériques immersives, je combine expertise technique et vision créative pour donner vie à vos projets les plus ambitieux.",
     github: "https://github.com/Mrlel",
-    linkedin: "https://linkedin.com/",
+    linkedin: "https://www.linkedin.com/in/lela-dominique-5703a7281/",
   });
 
   return (
@@ -271,8 +271,8 @@ const Hero = () => {
                 </svg>
               }
             />
-            <SocialBtn
-              href="#contact"
+         <SocialBtn
+              href="mailto:dominiklela456@gmail.com"
               label="Me contacter"
               variant="ghost"
               delay={1.2}

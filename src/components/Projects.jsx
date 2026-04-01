@@ -188,7 +188,7 @@ const Projects = () => {
       description: "Application de gestion de stock et de vente : suivi des entrées/sorties, facturation et calcul automatique des chiffres de vente. [cite: 46, 51, 52]",
       technologies: ["Laravel", "MySQL", "Bootstrap"],
       lien_demo: "https://wimostore.com",
-      image: "vente.png",
+      image: "bb.png",
       annee: "2025",
       featured: true
     },
@@ -208,7 +208,25 @@ const Projects = () => {
       description: "Conception de la plateforme digitale officielle de l'ONG Tous Unis pour Cocody. Une interface intuitive dédiée à la valorisation des actions sociales et à la mobilisation communautaire.",
       technologies: ["Django", "Python", "HTML", "CSS"],
       image: "ta.jpeg",
-      annee: "2025",
+      annee: "2026",
+      featured: false
+    },
+      {
+      id: 4,
+      titre: "Systeme de gestion des affaires juridique",
+      description: "Conception d'un systeme intelligent d'archivage, de gestion des affaires Juridique.",
+      technologies: ["Laravel", "Bootstrap", "HTML", "CSS", "MySql", "javascript"],
+      image: "saj.png",
+      annee: "2026",
+      featured: false
+    },
+  {
+      id: 5,
+      titre: "Hopital EPHD Koumassi",
+      description: "Conception du site officielle de l'Etablissement public hospitalier départemental de Koumassi.",
+      technologies: ["Laravel", "Boostrap", "HTML","MySql"],
+      image: "aa.png",
+      annee: "2026",
       featured: false
     },
   ];
